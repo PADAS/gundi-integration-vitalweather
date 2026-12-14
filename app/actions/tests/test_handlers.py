@@ -431,3 +431,9 @@ async def test_action_fetch_daily_summary_error(mocker, integration_v2, mock_pub
 
     with pytest.raises(Exception, match="'400: Incorrect KEY, Error: Incorrect KEY'"):
         await action_fetch_daily_summary(integration, action_config)
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Current conditions and daily summaries from Vital Weather stations."
